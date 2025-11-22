@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block base %}
+
+<!-- Hero Banner -->
+<div class="relative h-96 overflow-hidden">
+    <img src="https://static.vecteezy.com/system/resources/thumbnails/071/405/864/small/a-cheerful-student-with-long-brown-hair-stands-confidently-in-a-vibrant-yellow-environment-she-holds-books-in-one-arm-while-raising-a-pen-with-the-other-ready-to-learn-and-engage-with-education-photo.jpg"
+        alt="Fashion Sale" class="w-full h-full object-cover object-center" loading="lazy">
+    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
+        <div class="text-center text-white px-4 animate-fadeInUp">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Transform Your Future with Online Learning</h1>
+            <p class="text-xl mb-6">Access World class education from anywhere. Start your journey today with our
+                expert-led courses</p>
+            <button
+                class="bg-primary hover:bg-red-500 text-white px-8 py-3 rounded-full font-medium transition-colors duration-300">
+                Browse Courses
+            </button>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Featured Products Section -->
+<div class="featured-section px-5 py-16 text-center">
+    <div class="section-header flex justify-between items-center mb-10 animate-fadeInUp" style="animation-delay: 0.5s;">
+        <h2 class="text-3xl font-bold">Popular Courses</h2>
+
+    </div>
+
+    <!-- Product Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {% for i in courses %}
+        <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 animate-fadeInUp"
+            style="animation-delay: 0.6s;">
+            <div class="relative overflow-hidden group">
+                <img src="{{i.picture.url}}" alt="Courses" class="w-full h-64 object-cover" loading="lazy">
+                <div
+                    class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300">
+                </div>
+                {% if i.id in purchased_course %}
+                <a href="{% url 'my-courses' %}" class="absolute bottom-4 left-1/2 transform -translate-x-1/2 p-2 bg-green-500 text-white rounded-xl my-2 hover:bg-green-800">
+                    Enrolled
+                </a>
+                {% else %}
+                <a href="{% url 'course-details' i.id %}"
+                    class="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-primary text-white px-6 py-2 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-red-500">
+                    Enroll Now
+                </a>
+                {% endif %}
+            </div>
+            <div class="p-4">
+                <h3 class="font-semibold text-lg">{{i.title}}</h3>
+                <div>
+                    {% for j in i.category_obj.all %}
+                    <span class="text-amber-600 border-e-2 border-e-black px-3">{{j}}</span>
+                    {% endfor %}
+                </div>
+                {% if i.is_free %}
+                <p class="text-green-500 font-bold text-xl mt-2">FREE</p>
+                {% else %}
+                <p class="text-primary font-bold text-xl mt-2">RS : {{i.price}}</p>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+
+
+    </div>
+</div>
+
+
+{% endblock base %}

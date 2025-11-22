@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block base %}
+<!-- {% load embed_video_tags %} -->
+
+<div class="grid grid-cols-1 px-10 mt-5 w-full min-h-1/2 md:grid-cols-2">
+    <div class="my-5">
+        <h1 class="font-bold  text-2xl">{{object.title}}</h1>
+        <div class="w-full h-1/8">
+            <!-- {% video object.thumbnail as v %}
+            {% video v 'small' %}
+            {% endvideo %} -->
+            <iframe width="100%" height="400" src="{{object.thumbnail}}" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+        </div>
+        <p class="text-justify mt-5">
+            {{object.description}}
+        </p>
+        <div class="mt-5 flex justify-between">
+            <span>
+                <i class="fa-solid fa-person-chalkboard" style="color: #63E6BE;"></i>
+                {{object.instructor}}
+            </span>
+            <span>
+                <i class="fa-solid fa-calendar-days" style="color: #74C0FC;"></i>
+                {{object.created_at}}
+            </span>
+            <span>
+                <i class="fa-solid fa-clock" style="color: #FFD43B;"></i>
+                10+ Hrs
+            </span>
+        </div>
+        <h2 class="text-2xl font-bold  mt-24">Modules</h2>
+        <div class="mx-auto max-w-lg">
+            <div class="divide-y bg-gray-200 py-5 px-10 divide-gray-600">
+                {% for module in object.modules.all %}
+                <details class="group" open>
+                    <summary
+                        class="flex bg-blue-300 px-4 rounded-sm cursor-pointer list-none items-center justify-between py-4 text-lg font-medium text-secondary-900 group-open:text-primary-500">
+                        <span>Module{{module.order}}:{{module.title}}</span>
+                        <div class="flex justify-end items-center">
+                            <span class="text-sm text-gray-500">{{module.lessons.count}} lessons</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="block h-5 w-5 group-open:hidden">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                            </svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="hidden h-5 w-5 group-open:block">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12h-15" />
+                            </svg>
+                        </div>
+                    </summary>
+                    <div class="pb-4 text-secondary-500">
+                        <ul class="divide-y divide-gray-300">
+                            {% for lesson in module.lessons.all %}
+                            <li class="bg-purple-300 flex justify-between rounded-sm text-gray-600">
+                                <span>
+                                    <i class="fa-solid fa-circle-play text-blue-700"></i>
+                                    {{forloop.counter}}.{{lesson.title}}
+                                </span>
+                                <span class="text-gray-500 text-xs">
+                                    15 Mins
+                                </span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </details>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="w-full px-10 py-20">
+        <div class="p-5 border shadow rounded-xl shadow-black">
+            <h1 class="text-2xl text-red-600 font-semibold text-center mt-10"><i
+                    class="fa-solid fa-indian-rupee-sign"></i>{{object.price}}</h1>
+            <a href="{% url 'add-to-cart' object.id  %}">
+                <button
+                    class="bg-red-600 border border-red-600 w-full py-2 rounded-lg text-white text-center hover:bg-red-400 hover:text-red-600">Enroll
+                    Now
+                </button>
+            </a>
+            <button
+                class="border mt-2 border-red-600 w-full py-2 rounded-lg text-red-600 text-center hover:bg-red-300 hover:text-white">Add
+                to Wihlist</button>
+            <div class="mt-5 h-48 flex justify-around flex-col">
+                <h1 class="text-lg font-bold">This course includes:</h1>
+                <p><i class="fa-solid fa-video"></i> 10+ Hrs of Video content</p>
+                <p><i class="fa-solid fa-list-check"></i> 15 coding excercises</p>
+                <p><i class="fa-solid fa-trophy"></i> Certificate of completion</p>
+                <p><i class="fa-solid fa-infinity"></i> Lifetime Access</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+{% endblock base %}
